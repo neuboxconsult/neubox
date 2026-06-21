@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuBox — Media &amp; Learning</title>
+<meta name="description" content="NeuBox Media & Learning. Vi former budskap som engasjerer — design, materiell og video for intern opplæring og ekstern markedsføring.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#d66729; --orange-deep:#b5521c;
+    --ink:#221c19; --muted:#6e6157;
+    --cream:#fbf5ee; --white:#ffffff;
+    --peach-1:#fbe7d6; --peach-2:#f3c79f; --peach-3:#e89a5c;
+    --line:rgba(34,28,25,.12);
+    --shadow:0 18px 40px -18px rgba(34,28,25,.35);
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:'Archivo',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;color:var(--orange)}
+  /* impact-style display headings */
+  .display,.intro h2,.services h2,.work h2,.contact h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:.96}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s ease,box-shadow .35s ease,padding .35s ease;padding:18px 0}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{width:34px;height:34px}
+  .brand span{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:-.02em;color:#fff;transition:color .35s ease}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-weight:500;font-size:.95rem;color:#fff;opacity:.92;transition:color .35s ease,opacity .2s ease}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{font-family:'Archivo',sans-serif;font-weight:700;font-size:.9rem;background:var(--orange);color:#fff !important;padding:10px 20px;border-radius:999px;transition:transform .15s ease,background .2s ease}
+  .nav-cta:hover{background:var(--orange-deep);transform:translateY(-1px)}
+  .nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+  .nav.scrolled .brand span{color:var(--ink)}
+  .nav.scrolled .brand .ic-white{display:none}
+  .nav.scrolled .brand .ic-orange{display:block}
+  .brand .ic-orange{display:none}
+  .nav.scrolled .nav-links a{color:var(--ink)}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;border-radius:10px}
+  .burger span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;transition:background .35s ease}
+  .nav.scrolled .burger span{background:var(--ink)}
+
+  /* HERO */
+  .hero{position:relative;height:100svh;min-height:560px;width:100%;overflow:hidden;background:#171210}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.55) 0%,rgba(20,15,12,0) 22%),linear-gradient(0deg,rgba(20,15,12,.78) 0%,rgba(20,15,12,0) 38%)}
+  .scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;opacity:.9}
+  .scrollcue span{font-family:'Archivo',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:.66rem}
+  .scrollcue .arrow{width:22px;height:22px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
+
+  /* SECTIONS */
+  section{position:relative}
+  .pad{padding:96px 0}
+  .intro{background:var(--white);text-align:center}
+  .intro .eyebrow{display:block;margin-bottom:22px}
+  .intro h2{font-size:clamp(2.9rem,8.5vw,6.2rem);line-height:.9;max-width:16ch;margin:0 auto;color:var(--ink)}
+  .intro p{max-width:60ch;margin:30px auto 0;color:var(--muted);font-size:1.12rem}
+
+  /* SERVICES */
+  .services{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .services .head{max-width:var(--maxw);margin:0 auto 46px;padding:0 24px}
+  .services h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-top:12px}
+  .grid-serv{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .scard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 26px;transition:transform .2s ease,box-shadow .2s ease}
+  .scard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .scard .dot{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--orange-deep));margin-bottom:18px}
+  .scard h3{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.16rem;margin-bottom:10px}
+  .scard p{color:var(--muted);font-size:.96rem;line-height:1.55}
+
+  /* PORTFOLIO */
+  .work{background:linear-gradient(180deg,var(--peach-1) 0%,var(--peach-2) 52%,var(--peach-3) 100%)}
+  .work .head{max-width:var(--maxw);margin:0 auto 48px;padding:0 24px}
+  .work h2{font-size:clamp(2.2rem,5.4vw,3.8rem);margin-top:10px;color:var(--ink)}
+  .work .head p{color:#6b4327;max-width:52ch;margin-top:14px;font-size:1.03rem}
+  .grid-work{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
+  .card{flex:1 1 300px;max-width:352px;position:relative;margin:0;border-radius:18px;overflow:hidden;background:#fff;
+    box-shadow:0 14px 30px -16px rgba(80,40,15,.5);
+    opacity:0;transform:translateY(30px);
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;
+    will-change:transform,opacity}
+  .card.in{opacity:1;transform:translateY(0)}
+  .card:hover{transform:translateY(-6px) scale(1.035);box-shadow:0 32px 54px -20px rgba(80,40,15,.62);z-index:2}
+  .card .media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#efe7df}
+  .card .media img,.card .media video{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
+  .card .media video{object-position:center}
+  .card:hover .media img,.card:hover .media video{transform:scale(1.06)}
+  .card .media::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(20,15,12,.82) 0%,rgba(20,15,12,.25) 26%,rgba(20,15,12,0) 50%)}
+  .card .label{position:absolute;left:20px;bottom:18px;z-index:2;color:#fff;
+    font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.98rem}
+  .card .play{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+  .card .play i{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .25s ease}
+  .card:hover .play i{transform:scale(1.08)}
+  .card .play i::after{content:"";border-left:19px solid var(--orange);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+
+  /* CONTACT */
+  .contact{background:#1c1714;color:#f3ece4;text-align:center;padding:104px 0 56px}
+  .contact img.logo{width:230px;margin:0 auto 30px;opacity:.96}
+  .contact h2{font-size:clamp(2.2rem,5.4vw,3.6rem);color:#fff}
+  .contact p.lead{color:#c8bcb1;max-width:46ch;margin:18px auto 34px;font-size:1.08rem}
+  .mail{display:inline-block;font-family:'Archivo',sans-serif;font-weight:800;font-size:1.05rem;background:var(--orange);color:#fff;padding:16px 34px;border-radius:999px;transition:transform .15s ease,background .2s ease}
+  .mail:hover{background:var(--orange-deep);transform:translateY(-2px)}
+  .legal{margin-top:64px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);color:#9a8e83;font-size:.86rem;line-height:1.7}
+  .legal strong{color:#c8bcb1;font-weight:600}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){.grid-serv{grid-template-columns:repeat(2,1fr)}.pad{padding:72px 0}}
+  @media(max-width:640px){
+    .nav-links{position:fixed;top:64px;left:14px;right:14px;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:8px;transform:scale(.98);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+    .nav-links.show{opacity:1;transform:scale(1);pointer-events:auto}
+    .nav-links a{color:var(--ink)!important;padding:14px 16px;border-radius:10px}
+    .nav-links a:hover{background:var(--cream)}
+    .nav-cta{text-align:center}
+    .burger{display:block}
+    .grid-serv{grid-template-columns:1fr}
+    .grid-work .card{flex-basis:100%;max-width:420px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .card{opacity:1;transform:none;transition:box-shadow .3s ease}
+    .card:hover{transform:translateY(-4px)}
+    .scrollcue .arrow{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="NeuBox forside">
+      <img class="ic-white" src="assets/icon-white.png" alt="">
+      <img class="ic-orange" src="assets/icon-orange.png" alt="">
+      <span>NeuBox</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#tjenester">Tjenester</a>
+      <a href="#prosjekter">Prosjekter</a>
+      <a class="nav-cta" href="#kontakt">Ta kontakt</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Meny" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline poster="assets/hero-poster.jpg" id="heroVid">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="veil"></div>
+  <a href="#tjenester" class="scrollcue" aria-label="Bla ned"><span>Bla ned</span><i class="arrow"></i></a>
+</header>
+
+<section class="intro pad">
+  <div class="wrap">
+    <span class="eyebrow">Media &amp; Learning</span>
+    <h2>Vi former<br>budskap som<br>engasjerer</h2>
+    <p>Vi forvandler kunnskap og budskap til design, materiell og video som engasjerer – enten det er intern opplæring eller ekstern markedsføring.</p>
+  </div>
+</section>
+
+<section class="services pad" id="tjenester">
+  <div class="head">
+    <span class="eyebrow">Hva vi gjør</span>
+    <h2>Fire ting, én avsender</h2>
+  </div>
+  <div class="grid-serv">
+    <div class="scard"><div class="dot"></div><h3>Kompetanse &amp; læring</h3><p>Vi kartlegger hva folkene deres faktisk kan, og bygger læringen som lukker gapet.</p></div>
+    <div class="scard"><div class="dot"></div><h3>Kursmateriell</h3><p>Fagstoff, manualer og opplæring satt i en form som blir brukt — ikke arkivert.</p></div>
+    <div class="scard"><div class="dot"></div><h3>Grafisk design</h3><p>Profil, plakater og trykk med tydelig avsender og et gjennomført uttrykk.</p></div>
+    <div class="scard"><div class="dot"></div><h3>Film &amp; video</h3><p>Reels, produktfilm og redaksjonelt innhold, klart for sosiale flater.</p></div>
+  </div>
+</section>
+
+<section class="work pad" id="prosjekter">
+  <div class="head">
+    <span class="eyebrow">Utvalgte prosjekter</span>
+    <h2>Et utvalg av arbeidet</h2>
+    <p>Et knippe leveranser på tvers av film, design, salg og kompetanse.</p>
+  </div>
+  <div class="grid-work">
+
+    <figure class="card">
+      <div class="media">
+        <video class="reel" autoplay muted loop playsinline poster="assets/portfolio/reel-poster.jpg">
+          <source src="assets/portfolio/reel.mp4" type="video/mp4">
+        </video>
+        <figcaption class="label">Film &amp; Video</figcaption>
+      </div>
+    </figure>
+
+    <figure class="card">
+      <div class="media">
+        <img src="assets/portfolio/design-thumb.jpg" alt="Kampanjeplakat — grafisk design">
+        <figcaption class="label">Grafisk design</figcaption>
+      </div>
+    </figure>
+
+    <figure class="card">
+      <div class="media">
+        <img src="assets/portfolio/thumb-fremgang.jpg" alt="Salgstrening — fremgangsmåte">
+        <figcaption class="label">Salgstrening</figcaption>
+      </div>
+    </figure>
+
+    <figure class="card">
+      <div class="media">
+        <img src="assets/portfolio/thumb-bedrifts.jpg" alt="Kursmateriale i bedriftsøkonomi">
+        <figcaption class="label">Kursmateriale</figcaption>
+      </div>
+    </figure>
+
+    <figure class="card">
+      <div class="media">
+        <img src="assets/portfolio/thumb-kompetanse.jpg" alt="Kompetansekartlegging — kompetansehjul">
+        <figcaption class="label">Kompetansekartlegging</figcaption>
+      </div>
+    </figure>
+
+  </div>
+</section>
+
+<footer class="contact" id="kontakt">
+  <div class="wrap">
+    <img class="logo" src="assets/logo-full-white.png" alt="NeuBox Media &amp; Learning">
+    <h2>La oss ta en prat</h2>
+    <p class="lead">Har du et prosjekt, et kurs som skal bygges eller noe som skal vises fram? Ta en uforpliktende kontakt.</p>
+    <a class="mail" href="mailto:kontakt@neubox.no">kontakt@neubox.no</a>
+    <div class="legal">
+      <strong>NEUBOX CONSULTING STENE</strong> · Org.nr 937 878 265 · Bergen<br>
+      © <span id="yr"></span> NeuBox Media &amp; Learning
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  var burger = document.getElementById('burger');
+  var links = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = links.classList.toggle('show');
+    burger.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ links.classList.remove('show'); burger.setAttribute('aria-expanded','false'); }
+  });
+
+  if(reduce){
+    var v=document.getElementById('heroVid'); if(v){ v.removeAttribute('autoplay'); v.pause(); }
+    document.querySelectorAll('video.reel').forEach(function(r){ r.removeAttribute('autoplay'); r.pause(); });
+  }
+
+  var cards = document.querySelectorAll('.card');
+  if(reduce){
+    cards.forEach(function(c){ c.classList.add('in'); });
+  } else if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var i = +en.target.dataset.i || 0;
+          setTimeout(function(){ en.target.classList.add('in'); }, i*90);
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:.18, rootMargin:'0px 0px -40px 0px'});
+    cards.forEach(function(c,i){ c.dataset.i = i % 3; io.observe(c); });
+  } else {
+    cards.forEach(function(c){ c.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
